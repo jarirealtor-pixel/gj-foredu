@@ -387,7 +387,7 @@ table.ov{width:100%;border-collapse:collapse;margin-top:16px;font-size:14.5px}
     <p class="qs">이름과 번호만 남기시면 담당 상담사가 직접 연락드립니다.</p>
     <div class="qrow">
       <input type="text" name="name" placeholder="성함" autocomplete="name" maxlength="20" aria-label="성함">
-      <input type="tel" name="phone" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel" maxlength="13" aria-label="연락처">
+      <input type="tel" name="phone" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel" maxlength="20" aria-label="연락처">
     </div>
     <select name="method" aria-label="문의 내용"><option>분양가·계약조건 상담</option><option>남은 동·호수 문의</option><option>견본주택 방문 예약</option></select>
     <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -443,7 +443,7 @@ document.querySelectorAll(".js-tel").forEach(a=>a.addEventListener("click",()=>{
 }));
 document.querySelectorAll("form.lead").forEach(f=>{
   const m=f.querySelector(".msg"),sb=f.querySelector(".submit");
-  f.phone.addEventListener("input",()=>{const d=f.phone.value.replace(/\D/g,"").slice(0,11);f.phone.value=d.length<4?d:d.length<8?d.slice(0,3)+"-"+d.slice(3):d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4)});
+  f.phone.addEventListener("input",()=>{let d=f.phone.value.replace(/\D/g,"");if(/^820?1/.test(d))d="0"+d.replace(/^820?/,"");d=d.slice(0,11);f.phone.value=d.length<4?d:d.length<8?d.slice(0,3)+"-"+d.slice(3):d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4)});
   f.addEventListener("submit",e=>{
     e.preventDefault();if(f.website.value)return;
     const name=f.name.value.trim(),phone=f.phone.value.trim();

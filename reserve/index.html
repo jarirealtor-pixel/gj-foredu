@@ -29,7 +29,7 @@ input[type=text],input[type=tel],input[type=date],select{width:100%;font:inherit
 <label><input type="radio" name="topic" value="남은 동호수 안내"><span>남은 동·호수 안내</span></label>
 <label><input type="radio" name="topic" value="분양가·계약조건"><span>분양가·계약조건</span></label></div>
 <label class="l">이름</label><input type="text" name="name" autocomplete="name" maxlength="20">
-<label class="l">휴대폰 번호</label><input type="tel" name="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13">
+<label class="l">휴대폰 번호</label><input type="tel" name="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="20">
 <label class="l">방문 희망일 (선택)</label><input type="date" name="date">
 <label class="l">희망 시간대 (선택)</label>
 <div class="chips"><label><input type="radio" name="slot" value="오전"><span>오전</span></label><label><input type="radio" name="slot" value="오후"><span>오후</span></label><label><input type="radio" name="slot" value="저녁"><span>저녁</span></label><label><input type="radio" name="slot" value="미정"><span>미정</span></label></div>
@@ -58,7 +58,7 @@ const f=document.getElementById("f"),m=document.getElementById("m");
 if(new URLSearchParams(location.search).get("t")==="remain"){document.querySelector('input[value="남은 동호수 안내"]').checked=true;
  document.getElementById("ttl").textContent="남은 동·호수 안내 신청";document.getElementById("sb").textContent="남겨주시면 담당 상담사가 직접 안내해 드립니다.";}
 f.date.min=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
-f.phone.addEventListener("input",()=>{const d=f.phone.value.replace(/\D/g,"").slice(0,11);f.phone.value=d.length<4?d:d.length<8?d.slice(0,3)+"-"+d.slice(3):d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4)});
+f.phone.addEventListener("input",()=>{let d=f.phone.value.replace(/\D/g,"");if(/^820?1/.test(d))d="0"+d.replace(/^820?/,"");d=d.slice(0,11);f.phone.value=d.length<4?d:d.length<8?d.slice(0,3)+"-"+d.slice(3):d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4)});
 f.addEventListener("submit",e=>{e.preventDefault();if(f.website.value)return;
  const name=f.name.value.trim(),phone=f.phone.value.trim();
  if(!name)return m.textContent="이름을 입력해 주세요.";
