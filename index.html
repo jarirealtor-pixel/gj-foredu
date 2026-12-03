@@ -121,6 +121,8 @@ footer p{margin-top:8px}
 .bar .c{border:0;background:var(--ink);color:#fff}
 .bar .g{background:var(--acc);color:#fff}
 .mapbox{margin-top:16px}.mapcap{font-size:13px;font-weight:900;color:var(--ink);margin-bottom:6px}.mapbox svg{border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.mtp{display:flex;gap:6px;margin:16px 0 10px}.mtp button{flex:1;font:inherit;font-weight:900;font-size:16px;padding:11px;border-radius:12px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}.mtp button small{font-size:12px;font-weight:700;opacity:.75}.mtp button.on{background:var(--ink);color:#fff}.mplan{width:100%;display:block;border-radius:14px;background:#f3f4f6;border:1px solid var(--line)}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -195,6 +197,17 @@ footer p{margin-top:8px}
   </div>
 </section>
 
+<section id="plan"><div class="wrap">
+  <span class="ey">🏠 FLOOR PLAN</span>
+  <h2>전 세대 <em>84타입</em> 평면</h2>
+  <p class="lead">침실 3, 욕실 2, 드레스룸, 주방·복도·현관 팬트리</p>
+  <div class="mtp"><button type="button" class="on" data-t="84A">84A <small>419세대</small></button><button type="button" data-t="84B">84B <small>153세대</small></button></div>
+  <img class="mplan" data-t="84A" src="/img/plan_84A.jpg" alt="84A 확장 기본형 평면도" loading="lazy">
+  <img class="mplan" data-t="84B" src="/img/plan_84B.jpg" alt="84B 확장 기본형 평면도" loading="lazy" hidden>
+  <p class="src">※ 발코니 확장 기본형 기준. 면적·옵션 상세는 분양정보 페이지에서 확인.</p>
+  <a href="/info/#plan" style="display:block;text-align:center;margin-top:12px;padding:14px;border-radius:12px;background:var(--ink);color:#fff;font-weight:900;text-decoration:none">면적·옵션 포함 평면도 자세히 보기 →</a>
+</div></section>
+<script>document.querySelectorAll(".mtp button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".mtp button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".mplan").forEach(i=>i.hidden=i.dataset.t!==b.dataset.t)}));</script>
 <section id="why">
   <div class="wrap">
     <span class="ey">⛄ WHY NOW</span>

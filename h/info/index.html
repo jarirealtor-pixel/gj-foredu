@@ -120,6 +120,9 @@ footer p{margin-top:8px}
 .bar a{display:flex;align-items:center;justify-content:center;height:54px;border-radius:12px;font-weight:900;font-size:16px;text-decoration:none}
 .bar .c{border:0;background:var(--ink);color:#fff}
 .bar .g{background:var(--acc);color:#fff}
+.mapbox{margin-top:16px}.mapcap{font-size:13px;font-weight:900;color:var(--ink);margin-bottom:6px}.mapbox svg{border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.mtp{display:flex;gap:6px;margin:16px 0 10px}.mtp button{flex:1;font:inherit;font-weight:900;font-size:16px;padding:11px;border-radius:12px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}.mtp button small{font-size:12px;font-weight:700;opacity:.75}.mtp button.on{background:var(--ink);color:#fff}.mplan{width:100%;display:block;border-radius:14px;background:#f3f4f6;border:1px solid var(--line)}
+[hidden]{display:none!important}
 
 .top{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:52px}
@@ -145,7 +148,7 @@ table.ov{width:100%;border-collapse:collapse;margin-top:16px;font-size:14.5px}
 .tp button{flex:1;font:inherit;font-weight:900;font-size:16px;padding:12px;border-radius:12px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
 .tp button.on{background:var(--ink);color:#fff}
 .plan{margin-top:12px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.plan .pic{background:#f7f4ef;min-height:120px;display:grid;place-items:center;text-align:center;padding:16px;color:var(--mut);font-size:13.5px}
+.plan .pic{background:#f3f4f6;padding:6px}\n.pv{display:flex;border-bottom:1px solid var(--line)}.pv button{flex:1;font:inherit;font-size:13.5px;font-weight:800;padding:10px;border:0;background:#fff;color:var(--mut);cursor:pointer}.pv button.on{color:var(--ink);box-shadow:inset 0 -3px 0 var(--acc)}\n.items{border-top:1px solid var(--line)}.items summary{padding:12px 14px;font-weight:800;color:var(--ink);cursor:pointer;font-size:14px}.items img{width:100%;display:block}
 .plan .pic img{width:100%;display:block}
 .plan .pic b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 .plan table{width:100%;border-collapse:collapse;font-size:14.5px}
@@ -158,6 +161,7 @@ table.ov{width:100%;border-collapse:collapse;margin-top:16px;font-size:14.5px}
 .fac b{display:block;color:var(--ink);font-size:15px}
 .cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
 .cta a{display:flex;align-items:center;justify-content:center;height:50px;border-radius:12px;font-weight:900;text-decoration:none}
+[hidden]{display:none!important}
 .cta .t{background:var(--ink);color:#fff}.cta .f{background:var(--acc);color:#fff}
 .ihero .cta .t{background:#fff;color:var(--ink)}
 .mapbox{margin-top:16px}.mapcap{font-size:13px;font-weight:900;color:var(--ink);margin-bottom:6px}.mapbox svg{border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.06)}</style>
@@ -222,7 +226,8 @@ table.ov{width:100%;border-collapse:collapse;margin-top:16px;font-size:14.5px}
   <p class="lead">전 세대 전용 84㎡, 두 가지 타입</p>
   <div class="tp"><button type="button" class="on" data-t="84A">84A</button><button type="button" data-t="84B">84B</button></div>
   <div class="plan" data-type="84A">
-  <div class="pic"><img src="/img/plan_84A.jpg" alt="84A 평면도" onerror="this.parentNode.innerHTML='<div><b>84A 평면도</b>평면도 자료는 상담 시 견본주택 안내자료로<br>정확하게 보여드립니다.</div>'"></div>
+  <div class="pv"><button type="button" class="on" data-v="b">확장 기본형</button><button type="button" data-v="o">옵션 적용 예시</button></div>
+  <div class="pic"><img class="pb" src="/img/plan_84A.jpg" alt="84A 확장 기본형 평면도" loading="lazy"><img class="po" src="/img/plan_84A_opt.jpg" alt="84A 옵션 적용 예시 평면도" loading="lazy" hidden></div>
   <table>
     <tr><td>세대수</td><td>419세대</td></tr>
     <tr><td>주거전용면적</td><td>84.9904㎡</td></tr>
@@ -231,9 +236,11 @@ table.ov{width:100%;border-collapse:collapse;margin-top:16px;font-size:14.5px}
     <tr><td>대지지분</td><td>45.4467㎡</td></tr>
     <tr><td>배치 동·호</td><td>101·106동 1·3호<br>102·103동 1·2·5호<br>104·105동 1·2·3·6호</td></tr>
   </table>
-  <div class="tags"><span>침실 3</span><span>욕실 2</span><span>안방 드레스룸</span><span>주방 장식장 옵션</span></div>
+  <div class="tags"><span>침실 3</span><span>욕실 2</span><span>안방 드레스룸</span><span>주방·복도·현관 팬트리</span><span>다용도실</span><span>발코니·실외기실</span></div>
+  <details class="items"><summary>추가 선택품목(유상옵션) 보기</summary><img src="/img/plan_84A_items.jpg" alt="84A 추가 선택품목" loading="lazy"></details>
 </div><div class="plan" data-type="84B" hidden>
-  <div class="pic"><img src="/img/plan_84B.jpg" alt="84B 평면도" onerror="this.parentNode.innerHTML='<div><b>84B 평면도</b>평면도 자료는 상담 시 견본주택 안내자료로<br>정확하게 보여드립니다.</div>'"></div>
+  <div class="pv"><button type="button" class="on" data-v="b">확장 기본형</button><button type="button" data-v="o">옵션 적용 예시</button></div>
+  <div class="pic"><img class="pb" src="/img/plan_84B.jpg" alt="84B 확장 기본형 평면도" loading="lazy"><img class="po" src="/img/plan_84B_opt.jpg" alt="84B 옵션 적용 예시 평면도" loading="lazy" hidden></div>
   <table>
     <tr><td>세대수</td><td>153세대</td></tr>
     <tr><td>주거전용면적</td><td>84.9732㎡</td></tr>
@@ -242,9 +249,10 @@ table.ov{width:100%;border-collapse:collapse;margin-top:16px;font-size:14.5px}
     <tr><td>대지지분</td><td>45.4375㎡</td></tr>
     <tr><td>배치 동·호</td><td>101·106동 2호<br>102·103동 3호<br>104·105동 5호</td></tr>
   </table>
-  <div class="tags"><span>침실 3</span><span>욕실 2</span><span>안방 드레스룸</span><span>주방 팬트리</span></div>
+  <div class="tags"><span>침실 3</span><span>욕실 2</span><span>안방 드레스룸</span><span>주방·복도·현관 팬트리</span><span>다용도실</span><span>실외기실</span></div>
+  <details class="items"><summary>추가 선택품목(유상옵션) 보기</summary><img src="/img/plan_84B_items.jpg" alt="84B 추가 선택품목" loading="lazy"></details>
 </div>
-  <p class="src">※ 면적은 입주자모집공고 공급대상 표 기준(평 환산은 공급면적 × 0.3025). 발코니 확장 기준 설계이며 확장비 1,540만원 별도.</p>
+  <p class="src">※ 면적은 입주자모집공고 공급대상 표 기준(평 환산은 공급면적 × 0.3025). 평면도는 발코니 확장 기준이며 확장비 1,540만원 별도. 옵션 적용 예시는 유상옵션 선택 시 모습으로 실제 시공과 다를 수 있음.</p>
   <div class="cta"><a class="t js-tel" data-w="분양정보 평면도" href="tel:15519416">📞 평면 상담</a><a class="f" href="#consult">동·호수 문의</a></div>
 </div></section>
 
@@ -409,6 +417,7 @@ document.querySelectorAll(".tp button").forEach(b=>b.addEventListener("click",()
   document.querySelectorAll(".tp button").forEach(x=>x.classList.toggle("on",x===b));
   document.querySelectorAll(".plan").forEach(p=>p.hidden=p.dataset.type!==b.dataset.t);
 }));
+document.querySelectorAll(".pv button").forEach(b=>b.addEventListener("click",()=>{const pl=b.closest(".plan");pl.querySelectorAll(".pv button").forEach(x=>x.classList.toggle("on",x===b));pl.querySelector(".pb").hidden=b.dataset.v!=="b";pl.querySelector(".po").hidden=b.dataset.v!=="o";}));
 (function(){var t=location.hash.match(/84[AB]/i);if(t){var b=document.querySelector('.tp button[data-t="'+t[0].toUpperCase()+'"]');b&&b.click();}})();
 const tabs=[...document.querySelectorAll(".tabs a")];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){tabs.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));const on=tabs.find(a=>a.classList.contains("on"));on&&on.scrollIntoView({inline:"center",block:"nearest"});}}),{rootMargin:"-45% 0px -50% 0px"});
