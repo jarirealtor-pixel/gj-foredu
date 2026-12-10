@@ -69,4 +69,43 @@ f.addEventListener("submit",e=>{e.preventDefault();if(f.website.value)return;
  const memo=[f.date.value&&("방문 희망일 "+f.date.value),slot&&("시간대 "+slot)].filter(Boolean).join(" / ");
  post({name,phone,types,topic,memo,agree:"동의"});
  f.style.display="none";document.getElementById("ok").style.display="block";});
-</script></body></html>
+</script><!--PCCALL-->
+<style id="pccall-css">
+#pcc{position:fixed;inset:0;background:rgba(10,20,15,.55);display:none;align-items:center;justify-content:center;z-index:9999;padding:18px}
+#pcc.on{display:flex}
+#pcc .bx{background:#fff;border-radius:18px;max-width:360px;width:100%;padding:24px 22px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25);font-family:inherit;color:#1a2a22}
+#pcc .t1{font-size:15px;color:#6b7a72;margin-bottom:6px}
+#pcc .num{display:block;font-size:30px;font-weight:900;letter-spacing:.5px;color:#c8463b;text-decoration:none;margin-bottom:12px}
+#pcc img{width:150px;height:150px;display:block;margin:4px auto 6px}
+#pcc .t2{font-size:13px;color:#6b7a72;line-height:1.5;margin-bottom:16px}
+#pcc .go{display:block;background:#c8463b;color:#fff;font-weight:800;border-radius:12px;padding:13px;text-decoration:none;font-size:16px}
+#pcc .x{margin-top:10px;background:none;border:0;color:#6b7a72;font-size:14px;cursor:pointer;padding:6px}
+</style>
+<div id="pcc" role="dialog" aria-modal="true" aria-label="전화 상담 안내"><div class="bx">
+<div class="t1">PC에서는 전화가 바로 연결되지 않습니다</div>
+<a class="num" href="tel:15998954">📞 1599-8954</a>
+<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4KPHN2ZyB3aWR0aD0iMjVtbSIgaGVpZ2h0PSIyNW1tIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAyNSAyNSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMiwySDNWM0gyek0zLDJINFYzSDN6TTQsMkg1VjNINHpNNSwySDZWM0g1ek02LDJIN1YzSDZ6TTcsMkg4VjNIN3pNOCwySDlWM0g4ek0xMSwySDEyVjNIMTF6TTEyLDJIMTNWM0gxMnpNMTYsMkgxN1YzSDE2ek0xNywySDE4VjNIMTd6TTE4LDJIMTlWM0gxOHpNMTksMkgyMFYzSDE5ek0yMCwySDIxVjNIMjB6TTIxLDJIMjJWM0gyMXpNMjIsMkgyM1YzSDIyek0yLDNIM1Y0SDJ6TTgsM0g5VjRIOHpNMTEsM0gxMlY0SDExek0xMywzSDE0VjRIMTN6TTE2LDNIMTdWNEgxNnpNMjIsM0gyM1Y0SDIyek0yLDRIM1Y1SDJ6TTQsNEg1VjVINHpNNSw0SDZWNUg1ek02LDRIN1Y1SDZ6TTgsNEg5VjVIOHpNMTAsNEgxMVY1SDEwek0xMiw0SDEzVjVIMTJ6TTEzLDRIMTRWNUgxM3pNMTQsNEgxNVY1SDE0ek0xNiw0SDE3VjVIMTZ6TTE4LDRIMTlWNUgxOHpNMTksNEgyMFY1SDE5ek0yMCw0SDIxVjVIMjB6TTIyLDRIMjNWNUgyMnpNMiw1SDNWNkgyek00LDVINVY2SDR6TTUsNUg2VjZINXpNNiw1SDdWNkg2ek04LDVIOVY2SDh6TTEwLDVIMTFWNkgxMHpNMTEsNUgxMlY2SDExek0xMiw1SDEzVjZIMTJ6TTEzLDVIMTRWNkgxM3pNMTQsNUgxNVY2SDE0ek0xNiw1SDE3VjZIMTZ6TTE4LDVIMTlWNkgxOHpNMTksNUgyMFY2SDE5ek0yMCw1SDIxVjZIMjB6TTIyLDVIMjNWNkgyMnpNMiw2SDNWN0gyek00LDZINVY3SDR6TTUsNkg2VjdINXpNNiw2SDdWN0g2ek04LDZIOVY3SDh6TTEwLDZIMTFWN0gxMHpNMTMsNkgxNFY3SDEzek0xNCw2SDE1VjdIMTR6TTE2LDZIMTdWN0gxNnpNMTgsNkgxOVY3SDE4ek0xOSw2SDIwVjdIMTl6TTIwLDZIMjFWN0gyMHpNMjIsNkgyM1Y3SDIyek0yLDdIM1Y4SDJ6TTgsN0g5VjhIOHpNMTAsN0gxMVY4SDEwek0xNCw3SDE1VjhIMTR6TTE2LDdIMTdWOEgxNnpNMjIsN0gyM1Y4SDIyek0yLDhIM1Y5SDJ6TTMsOEg0VjlIM3pNNCw4SDVWOUg0ek01LDhINlY5SDV6TTYsOEg3VjlINnpNNyw4SDhWOUg3ek04LDhIOVY5SDh6TTEwLDhIMTFWOUgxMHpNMTIsOEgxM1Y5SDEyek0xNCw4SDE1VjlIMTR6TTE2LDhIMTdWOUgxNnpNMTcsOEgxOFY5SDE3ek0xOCw4SDE5VjlIMTh6TTE5LDhIMjBWOUgxOXpNMjAsOEgyMVY5SDIwek0yMSw4SDIyVjlIMjF6TTIyLDhIMjNWOUgyMnpNMTAsOUgxMVYxMEgxMHpNMTMsOUgxNFYxMEgxM3pNMTQsOUgxNVYxMEgxNHpNMiwxMEgzVjExSDJ6TTQsMTBINVYxMUg0ek01LDEwSDZWMTFINXpNNiwxMEg3VjExSDZ6TTcsMTBIOFYxMUg3ek04LDEwSDlWMTFIOHpNMTEsMTBIMTJWMTFIMTF6TTE0LDEwSDE1VjExSDE0ek0xNiwxMEgxN1YxMUgxNnpNMTcsMTBIMThWMTFIMTd6TTE4LDEwSDE5VjExSDE4ek0xOSwxMEgyMFYxMUgxOXpNMjAsMTBIMjFWMTFIMjB6TTMsMTFINFYxMkgzek00LDExSDVWMTJINHpNOSwxMUgxMFYxMkg5ek0xMCwxMUgxMVYxMkgxMHpNMTQsMTFIMTVWMTJIMTR6TTE2LDExSDE3VjEySDE2ek0xOCwxMUgxOVYxMkgxOHpNMTksMTFIMjBWMTJIMTl6TTIwLDExSDIxVjEySDIwek0yMiwxMUgyM1YxMkgyMnpNNCwxMkg1VjEzSDR6TTUsMTJINlYxM0g1ek03LDEySDhWMTNIN3pNOCwxMkg5VjEzSDh6TTEwLDEySDExVjEzSDEwek0xMiwxMkgxM1YxM0gxMnpNMTMsMTJIMTRWMTNIMTN6TTE1LDEySDE2VjEzSDE1ek0xNywxMkgxOFYxM0gxN3pNMTksMTJIMjBWMTNIMTl6TTIwLDEySDIxVjEzSDIwek0yMSwxMkgyMlYxM0gyMXpNMiwxM0gzVjE0SDJ6TTMsMTNINFYxNEgzek01LDEzSDZWMTRINXpNNiwxM0g3VjE0SDZ6TTcsMTNIOFYxNEg3ek05LDEzSDEwVjE0SDl6TTEyLDEzSDEzVjE0SDEyek0xOSwxM0gyMFYxNEgxOXpNMjAsMTNIMjFWMTRIMjB6TTMsMTRINFYxNUgzek00LDE0SDVWMTVINHpNNSwxNEg2VjE1SDV6TTYsMTRIN1YxNUg2ek04LDE0SDlWMTVIOHpNMTAsMTRIMTFWMTVIMTB6TTEzLDE0SDE0VjE1SDEzek0xNSwxNEgxNlYxNUgxNXpNMTYsMTRIMTdWMTVIMTZ6TTE3LDE0SDE4VjE1SDE3ek0xOCwxNEgxOVYxNUgxOHpNMjEsMTRIMjJWMTVIMjF6TTEwLDE1SDExVjE2SDEwek0xMSwxNUgxMlYxNkgxMXpNMTIsMTVIMTNWMTZIMTJ6TTE0LDE1SDE1VjE2SDE0ek0xNiwxNUgxN1YxNkgxNnpNMTgsMTVIMTlWMTZIMTh6TTE5LDE1SDIwVjE2SDE5ek0yMSwxNUgyMlYxNkgyMXpNMjIsMTVIMjNWMTZIMjJ6TTIsMTZIM1YxN0gyek0zLDE2SDRWMTdIM3pNNCwxNkg1VjE3SDR6TTUsMTZINlYxN0g1ek02LDE2SDdWMTdINnpNNywxNkg4VjE3SDd6TTgsMTZIOVYxN0g4ek0xNCwxNkgxNVYxN0gxNHpNMTcsMTZIMThWMTdIMTd6TTIwLDE2SDIxVjE3SDIwek0yMSwxNkgyMlYxN0gyMXpNMiwxN0gzVjE4SDJ6TTgsMTdIOVYxOEg4ek0xMCwxN0gxMVYxOEgxMHpNMTIsMTdIMTNWMThIMTJ6TTE0LDE3SDE1VjE4SDE0ek0yMCwxN0gyMVYxOEgyMHpNMiwxOEgzVjE5SDJ6TTQsMThINVYxOUg0ek01LDE4SDZWMTlINXpNNiwxOEg3VjE5SDZ6TTgsMThIOVYxOUg4ek0xMCwxOEgxMVYxOUgxMHpNMTIsMThIMTNWMTlIMTJ6TTEzLDE4SDE0VjE5SDEzek0xNCwxOEgxNVYxOUgxNHpNMTUsMThIMTZWMTlIMTV6TTE2LDE4SDE3VjE5SDE2ek0xOSwxOEgyMFYxOUgxOXpNMjEsMThIMjJWMTlIMjF6TTIyLDE4SDIzVjE5SDIyek0yLDE5SDNWMjBIMnpNNCwxOUg1VjIwSDR6TTUsMTlINlYyMEg1ek02LDE5SDdWMjBINnpNOCwxOUg5VjIwSDh6TTEwLDE5SDExVjIwSDEwek0xMSwxOUgxMlYyMEgxMXpNMTMsMTlIMTRWMjBIMTN6TTE2LDE5SDE3VjIwSDE2ek0xOCwxOUgxOVYyMEgxOHpNMiwyMEgzVjIxSDJ6TTQsMjBINVYyMUg0ek01LDIwSDZWMjFINXpNNiwyMEg3VjIxSDZ6TTgsMjBIOVYyMUg4ek0xMCwyMEgxMVYyMUgxMHpNMTEsMjBIMTJWMjFIMTF6TTE0LDIwSDE1VjIxSDE0ek0xNSwyMEgxNlYyMUgxNXpNMTcsMjBIMThWMjFIMTd6TTIsMjFIM1YyMkgyek04LDIxSDlWMjJIOHpNMTMsMjFIMTRWMjJIMTN6TTE0LDIxSDE1VjIySDE0ek0yMCwyMUgyMVYyMkgyMHpNMiwyMkgzVjIzSDJ6TTMsMjJINFYyM0gzek00LDIySDVWMjNINHpNNSwyMkg2VjIzSDV6TTYsMjJIN1YyM0g2ek03LDIySDhWMjNIN3pNOCwyMkg5VjIzSDh6TTEwLDIySDExVjIzSDEwek0xMywyMkgxNFYyM0gxM3pNMTQsMjJIMTVWMjNIMTR6TTE1LDIySDE2VjIzSDE1ek0xNiwyMkgxN1YyM0gxNnpNMTcsMjJIMThWMjNIMTd6TTE5LDIySDIwVjIzSDE5ek0yMSwyMkgyMlYyM0gyMXoiIGlkPSJxci1wYXRoIiBmaWxsPSIjMDAwMDAwIiBmaWxsLW9wYWNpdHk9IjEiIGZpbGwtcnVsZT0ibm9uemVybyIgc3Ryb2tlPSJub25lIi8+PC9zdmc+" alt="휴대폰 카메라로 찍으면 바로 전화 연결">
+<div class="t2">휴대폰 카메라로 QR코드를 찍으면 바로 전화가 연결됩니다.<br>통화가 어려우시면 상담 신청을 남겨주세요.</div>
+<a class="go" href="#f">상담 신청 남기기 →</a>
+<button class="x" type="button">닫기</button>
+</div></div>
+<script>
+(function(){
+  var ua=navigator.userAgent||"";
+  var phone=/iPhone|iPod|Windows Phone/i.test(ua)||(/Android/i.test(ua)&&/Mobile/i.test(ua));
+  if(phone)return;
+  var m=document.getElementById("pcc");
+  function close(){m.classList.remove("on");}
+  m.addEventListener("click",function(e){if(e.target===m)close();});
+  m.querySelector(".x").addEventListener("click",close);
+  m.querySelector(".go").addEventListener("click",close);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
+  document.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="tel:"],.js-tel,.tel');
+    if(!a||m.contains(a))return;
+    e.preventDefault();e.stopImmediatePropagation();
+    m.classList.add("on");
+  },true);
+})();
+</script>
+</body></html>
