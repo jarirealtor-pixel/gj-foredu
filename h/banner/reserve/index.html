@@ -1,0 +1,120 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>방문 예약</title>
+<style>:root{--dark:#0f2e2a;--acc:#c8763a;--line:#e4e6ea;--muted:#5d6574}*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#fbf6ef;color:#1b1f27;line-height:1.55;word-break:keep-all}
+header{background:var(--dark);color:#fff;padding:16px 18px}header b{font-size:15px}header small{display:block;color:#c7d0dd;font-size:12px}
+.wrap{max-width:520px;margin:0 auto;padding:18px}.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(0,0,0,.06)}
+h1{font-size:22px;color:var(--dark);letter-spacing:-.03em}.sub{color:var(--muted);font-size:14px;margin-top:4px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;font:inherit;font-size:18px;font-weight:800;border:0;border-radius:12px;padding:16px;text-decoration:none;cursor:pointer;margin-top:14px}
+.acc{background:var(--acc);color:#fff}.ghost{background:#fff;color:var(--dark);border:1.5px solid var(--dark)}
+.note{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
+label.l{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+input[type=text],input[type=tel],input[type=date],select{width:100%;font:inherit;font-size:16px;padding:13px;border:1.5px solid #cfd3da;border-radius:10px;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips label{cursor:pointer}.chips input{position:absolute;opacity:0}
+.chips span{display:inline-block;border:1.5px solid #cfd3da;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;background:#fff}
+.chips input:checked+span{background:var(--dark);border-color:var(--dark);color:#fff}
+.agree{display:flex;gap:8px;font-size:12.5px;color:#444;margin-top:14px}.agree input{width:18px;height:18px;flex:none}
+.msg{color:#c0392b;font-weight:700;text-align:center;margin-top:10px;font-size:14px}.hp{position:absolute;left:-9999px}
+.done{display:none;text-align:center}.done .ck{width:60px;height:60px;border-radius:50%;background:#1f7a4d;color:#fff;font-size:32px;display:grid;place-items:center;margin:0 auto 10px}
+.gift{margin-top:14px;background:linear-gradient(90deg,#c0392b,#e05a48);color:#fff;border-radius:12px;padding:10px;text-align:center;font-weight:800}
+.addr{margin-top:14px;background:#f5f6f8;border-radius:12px;padding:12px;font-size:14px}
+</style></head><body>
+<header><div class="wrap" style="padding:0"><b>제일풍경채 광주 포에듀 분양 상담</b><small>경기광주 탄벌지구 · 572세대 · 전 세대 84타입</small></div></header>
+<div class="wrap"><div class="card" id="box">
+<form id="f" novalidate>
+<h1 id="ttl">견본주택 방문 예약</h1><p class="sub" id="sb">예약하신 시간에 대기 없이 바로 안내해 드립니다.</p><div class="evt" style="margin:0 0 14px;padding:14px 16px;border-radius:14px;background:#fff5f7;border:1.5px solid #e9b8c6;color:#4a1426;text-align:left"><div style="font-weight:900;font-size:16px">🍷 방문 예약 이벤트</div><div style="margin-top:4px;font-size:14.5px;line-height:1.5">방문 예약 후 견본주택에서 <b>상담받으신 분 전원</b>께 와인을 드립니다.</div><div style="margin-top:6px;font-size:12px;line-height:1.5;color:#7d5a66">1세대 1병 · 준비 수량 소진 시 종료 · 만 19세 이상 성인 대상 · 담당 분양상담사가 개인적으로 진행하는 이벤트로 시행사·시공사와 무관합니다.</div></div>
+<label class="l">문의 내용</label>
+<div class="chips" id="tp">
+<label><input type="radio" name="topic" value="방문 예약" checked><span>방문 예약</span></label>
+<label><input type="radio" name="topic" value="남은 동호수 안내"><span>남은 동·호수 안내</span></label>
+<label><input type="radio" name="topic" value="분양가·계약조건"><span>분양가·계약조건</span></label></div>
+<label class="l">이름</label><input type="text" name="name" autocomplete="name" maxlength="20">
+<label class="l">휴대폰 번호</label><input type="tel" name="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="20">
+<label class="l">방문 희망일 (선택)</label><input type="date" name="date">
+<label class="l">희망 시간대 (선택)</label>
+<div class="chips"><label><input type="radio" name="slot" value="오전"><span>오전</span></label><label><input type="radio" name="slot" value="오후"><span>오후</span></label><label><input type="radio" name="slot" value="저녁"><span>저녁</span></label><label><input type="radio" name="slot" value="미정"><span>미정</span></label></div>
+<label class="l">관심 평형 (선택)</label>
+<div class="chips"><label><input type="checkbox" name="t" value="84A"><span>84A</span></label><label><input type="checkbox" name="t" value="84B"><span>84B</span></label></div>
+<input type="text" name="website" class="hp" tabindex="-1" autocomplete="off">
+<label class="agree"><input type="checkbox" name="agree"><span>개인정보 수집·이용에 동의합니다 (수집 주체: 김은정 / 수집: 이름·연락처·방문 희망 일정 / 목적: 분양 상담 및 방문 안내 / 보유: 1년 또는 삭제 요청 시까지)</span></label>
+<button class="btn acc" type="submit">예약 신청하기</button><p class="msg" id="m"></p>
+<a class="btn ghost tel" data-w="예약페이지 전화">📞 바로 전화 상담 1551-9416</a>
+<div class="gift">🎄 계약금 5% · 중도금 60% 무이자 · 6개월 후 전매 가능</div>
+<div class="addr"><b>견본주택</b> 경기도 광주시 송정동 678-2</div>
+</form>
+<div class="done" id="ok"><div class="ck">✓</div><h1>예약 신청 완료</h1><p class="sub">확인 후 담당 상담사가 바로 연락드립니다.</p>
+<a class="btn ghost" href="/h/banner/">단지 정보 더 보기</a></div>
+</div><p class="note" style="margin-top:18px">분양 상담전화 1551-9416 · 시행 주식회사 브랜드뉴탄벌 · 시공 제일건설 주식회사 · 시행사·시공사의 공식 페이지가 아닙니다.</p></div>
+<script>
+const CFG={EP:"https://script.google.com/macros/s/AKfycbxWzAwM7iIVnSmjOpAm5roO4OpLE_RKDX-rBACcwdmNBoXsg8YnDLuXwXFx-otNaL97pQ/exec",SITE:"광주포에듀_현수막_은정",SHOW:"1551-9416",DIAL:"1551-9416"};
+const q0=location.search;try{if(q0.length>1)sessionStorage.setItem("lp_params",q0)}catch(e){}
+function P(){let q=q0;try{q=sessionStorage.getItem("lp_params")||q}catch(e){}return new URLSearchParams(q)}
+function post(data){const p=P();const b=new URLSearchParams(Object.assign({site:CFG.SITE,
+ n_keyword:p.get("n_keyword")||p.get("n_query")||"",n_media:p.get("n_media")||"현수막",n_ad_group:p.get("n_ad_group")||"",params:p.toString(),page:location.pathname,referrer:document.referrer||""},data));
+ if(!(navigator.sendBeacon&&navigator.sendBeacon(CFG.EP,b)))fetch(CFG.EP,{method:"POST",mode:"no-cors",keepalive:true,body:b});}
+document.querySelectorAll(".tel").forEach(a=>{a.href="tel:"+CFG.DIAL.replace(/\D/g,"");a.addEventListener("click",()=>post({src:"banner",event:"call_click",phone_shown:CFG.SHOW,phone_dial:CFG.DIAL,where:"[현수막] "+(a.dataset.w||"서브페이지")}))});
+
+const f=document.getElementById("f"),m=document.getElementById("m");
+if(new URLSearchParams(location.search).get("t")==="remain"){document.querySelector('input[value="남은 동호수 안내"]').checked=true;
+ document.getElementById("ttl").textContent="남은 동·호수 안내 신청";document.getElementById("sb").textContent="남겨주시면 담당 상담사가 직접 안내해 드립니다.";}
+f.date.min=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
+f.phone.addEventListener("input",()=>{let d=f.phone.value.replace(/\D/g,"");if(/^820?1/.test(d))d="0"+d.replace(/^820?/,"");d=d.slice(0,11);f.phone.value=d.length<4?d:d.length<8?d.slice(0,3)+"-"+d.slice(3):d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4)});
+f.addEventListener("submit",e=>{e.preventDefault();if(f.website.value)return;
+ const name=f.name.value.trim(),phone=f.phone.value.trim();
+ if(!name)return m.textContent="이름을 입력해 주세요.";
+ if(!/^01[016789]-?\d{3,4}-?\d{4}$/.test(phone))return m.textContent="휴대폰 번호를 정확히 입력해 주세요.";
+ if(!f.agree.checked)return m.textContent="개인정보 수집·이용에 동의해 주세요.";
+ const topic=f.querySelector("input[name=topic]:checked").value,slot=(f.querySelector("input[name=slot]:checked")||{}).value||"";
+ const types=[...f.querySelectorAll("input[name=t]:checked")].map(i=>i.value).join(", ");
+ const memo=[f.date.value&&("방문 희망일 "+f.date.value),slot&&("시간대 "+slot)].filter(Boolean).join(" / ");
+ post({name,phone,types,topic,memo:"[현수막] 방문예약"+(memo?" / "+memo:""),agree:"동의",src:"banner"});
+ f.style.display="none";document.getElementById("ok").style.display="block";});
+</script><!--PCCALL-->
+<style id="pccall-css">
+#pcc{position:fixed;inset:0;background:rgba(10,20,15,.55);display:none;align-items:center;justify-content:center;z-index:9999;padding:18px}
+#pcc.on{display:flex}
+#pcc .bx{background:#fff;border-radius:18px;max-width:360px;width:100%;padding:24px 22px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25);font-family:inherit;color:#1a2a22}
+#pcc .t1{font-size:15px;color:#6b7a72;margin-bottom:6px}
+#pcc .num{display:block;font-size:30px;font-weight:900;letter-spacing:.5px;color:#c8463b;text-decoration:none;margin-bottom:12px}
+#pcc .cp{display:inline-block;margin:-4px auto 12px;background:#f3efe7;border:1px solid #e2dccf;color:#1a2a22;font-weight:800;font-size:15px;border-radius:999px;padding:9px 18px;cursor:pointer;font-family:inherit}
+#pcc .cp.ok{background:#1e4d3a;color:#fff;border-color:#1e4d3a}
+#pcc img{width:150px;height:150px;display:block;margin:4px auto 6px}
+#pcc .t2{font-size:13px;color:#6b7a72;line-height:1.5;margin-bottom:16px}
+#pcc .go{display:block;background:#c8463b;color:#fff;font-weight:800;border-radius:12px;padding:13px;text-decoration:none;font-size:16px}
+#pcc .x{margin-top:10px;background:none;border:0;color:#6b7a72;font-size:14px;cursor:pointer;padding:6px}
+</style>
+<div id="pcc" role="dialog" aria-modal="true" aria-label="전화 상담 안내"><div class="bx">
+<div class="t1">PC에서는 전화가 바로 연결되지 않습니다</div>
+<a class="num" href="tel:15519416">📞 1551-9416</a>
+<button class="cp" type="button">📋 번호 복사</button>
+<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4KPHN2ZyB3aWR0aD0iMjVtbSIgaGVpZ2h0PSIyNW1tIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAyNSAyNSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMiwySDNWM0gyek0zLDJINFYzSDN6TTQsMkg1VjNINHpNNSwySDZWM0g1ek02LDJIN1YzSDZ6TTcsMkg4VjNIN3pNOCwySDlWM0g4ek0xMSwySDEyVjNIMTF6TTEzLDJIMTRWM0gxM3pNMTYsMkgxN1YzSDE2ek0xNywySDE4VjNIMTd6TTE4LDJIMTlWM0gxOHpNMTksMkgyMFYzSDE5ek0yMCwySDIxVjNIMjB6TTIxLDJIMjJWM0gyMXpNMjIsMkgyM1YzSDIyek0yLDNIM1Y0SDJ6TTgsM0g5VjRIOHpNMTIsM0gxM1Y0SDEyek0xNCwzSDE1VjRIMTR6TTE2LDNIMTdWNEgxNnpNMjIsM0gyM1Y0SDIyek0yLDRIM1Y1SDJ6TTQsNEg1VjVINHpNNSw0SDZWNUg1ek02LDRIN1Y1SDZ6TTgsNEg5VjVIOHpNMTAsNEgxMVY1SDEwek0xMSw0SDEyVjVIMTF6TTE0LDRIMTVWNUgxNHpNMTYsNEgxN1Y1SDE2ek0xOCw0SDE5VjVIMTh6TTE5LDRIMjBWNUgxOXpNMjAsNEgyMVY1SDIwek0yMiw0SDIzVjVIMjJ6TTIsNUgzVjZIMnpNNCw1SDVWNkg0ek01LDVINlY2SDV6TTYsNUg3VjZINnpNOCw1SDlWNkg4ek0xMCw1SDExVjZIMTB6TTExLDVIMTJWNkgxMXpNMTQsNUgxNVY2SDE0ek0xNiw1SDE3VjZIMTZ6TTE4LDVIMTlWNkgxOHpNMTksNUgyMFY2SDE5ek0yMCw1SDIxVjZIMjB6TTIyLDVIMjNWNkgyMnpNMiw2SDNWN0gyek00LDZINVY3SDR6TTUsNkg2VjdINXpNNiw2SDdWN0g2ek04LDZIOVY3SDh6TTEwLDZIMTFWN0gxMHpNMTIsNkgxM1Y3SDEyek0xMyw2SDE0VjdIMTN6TTE0LDZIMTVWN0gxNHpNMTYsNkgxN1Y3SDE2ek0xOCw2SDE5VjdIMTh6TTE5LDZIMjBWN0gxOXpNMjAsNkgyMVY3SDIwek0yMiw2SDIzVjdIMjJ6TTIsN0gzVjhIMnpNOCw3SDlWOEg4ek0xMCw3SDExVjhIMTB6TTE0LDdIMTVWOEgxNHpNMTYsN0gxN1Y4SDE2ek0yMiw3SDIzVjhIMjJ6TTIsOEgzVjlIMnpNMyw4SDRWOUgzek00LDhINVY5SDR6TTUsOEg2VjlINXpNNiw4SDdWOUg2ek03LDhIOFY5SDd6TTgsOEg5VjlIOHpNMTAsOEgxMVY5SDEwek0xMiw4SDEzVjlIMTJ6TTE0LDhIMTVWOUgxNHpNMTYsOEgxN1Y5SDE2ek0xNyw4SDE4VjlIMTd6TTE4LDhIMTlWOUgxOHpNMTksOEgyMFY5SDE5ek0yMCw4SDIxVjlIMjB6TTIxLDhIMjJWOUgyMXpNMjIsOEgyM1Y5SDIyek0xMCw5SDExVjEwSDEwek0xMiw5SDEzVjEwSDEyek0xMyw5SDE0VjEwSDEzek0xNCw5SDE1VjEwSDE0ek0yLDEwSDNWMTFIMnpNNCwxMEg1VjExSDR6TTUsMTBINlYxMUg1ek02LDEwSDdWMTFINnpNNywxMEg4VjExSDd6TTgsMTBIOVYxMUg4ek0xMSwxMEgxMlYxMUgxMXpNMTIsMTBIMTNWMTFIMTJ6TTE0LDEwSDE1VjExSDE0ek0xNiwxMEgxN1YxMUgxNnpNMTcsMTBIMThWMTFIMTd6TTE4LDEwSDE5VjExSDE4ek0xOSwxMEgyMFYxMUgxOXpNMjAsMTBIMjFWMTFIMjB6TTIsMTFIM1YxMkgyek00LDExSDVWMTJINHpNNiwxMUg3VjEySDZ6TTksMTFIMTBWMTJIOXpNMTAsMTFIMTFWMTJIMTB6TTExLDExSDEyVjEySDExek0xMiwxMUgxM1YxMkgxMnpNMTQsMTFIMTVWMTJIMTR6TTE4LDExSDE5VjEySDE4ek0xOSwxMUgyMFYxMkgxOXpNMjAsMTFIMjFWMTJIMjB6TTIyLDExSDIzVjEySDIyek0zLDEySDRWMTNIM3pNNSwxMkg2VjEzSDV6TTYsMTJIN1YxM0g2ek03LDEySDhWMTNIN3pNOCwxMkg5VjEzSDh6TTksMTJIMTBWMTNIOXpNMTAsMTJIMTFWMTNIMTB6TTExLDEySDEyVjEzSDExek0xMywxMkgxNFYxM0gxM3pNMTUsMTJIMTZWMTNIMTV6TTE3LDEySDE4VjEzSDE3ek0xOSwxMkgyMFYxM0gxOXpNMjAsMTJIMjFWMTNIMjB6TTIxLDEySDIyVjEzSDIxek00LDEzSDVWMTRINHpNNSwxM0g2VjE0SDV6TTYsMTNIN1YxNEg2ek0xOSwxM0gyMFYxNEgxOXpNMjAsMTNIMjFWMTRIMjB6TTQsMTRINVYxNUg0ek01LDE0SDZWMTVINXpNOCwxNEg5VjE1SDh6TTksMTRIMTBWMTVIOXpNMTAsMTRIMTFWMTVIMTB6TTEzLDE0SDE0VjE1SDEzek0xNSwxNEgxNlYxNUgxNXpNMTYsMTRIMTdWMTVIMTZ6TTIxLDE0SDIyVjE1SDIxek0xMCwxNUgxMVYxNkgxMHpNMTQsMTVIMTVWMTZIMTR6TTE2LDE1SDE3VjE2SDE2ek0xOCwxNUgxOVYxNkgxOHpNMTksMTVIMjBWMTZIMTl6TTIxLDE1SDIyVjE2SDIxek0yMiwxNUgyM1YxNkgyMnpNMiwxNkgzVjE3SDJ6TTMsMTZINFYxN0gzek00LDE2SDVWMTdINHpNNSwxNkg2VjE3SDV6TTYsMTZIN1YxN0g2ek03LDE2SDhWMTdIN3pNOCwxNkg5VjE3SDh6TTE0LDE2SDE1VjE3SDE0ek0xNSwxNkgxNlYxN0gxNXpNMTcsMTZIMThWMTdIMTd6TTIwLDE2SDIxVjE3SDIwek0yMSwxNkgyMlYxN0gyMXpNMiwxN0gzVjE4SDJ6TTgsMTdIOVYxOEg4ek0xMCwxN0gxMVYxOEgxMHpNMTEsMTdIMTJWMThIMTF6TTIwLDE3SDIxVjE4SDIwek0yLDE4SDNWMTlIMnpNNCwxOEg1VjE5SDR6TTUsMThINlYxOUg1ek02LDE4SDdWMTlINnpNOCwxOEg5VjE5SDh6TTEwLDE4SDExVjE5SDEwek0xMSwxOEgxMlYxOUgxMXpNMTMsMThIMTRWMTlIMTN6TTE0LDE4SDE1VjE5SDE0ek0xNSwxOEgxNlYxOUgxNXpNMTYsMThIMTdWMTlIMTZ6TTE5LDE4SDIwVjE5SDE5ek0yMSwxOEgyMlYxOUgyMXpNMjIsMThIMjNWMTlIMjJ6TTIsMTlIM1YyMEgyek00LDE5SDVWMjBINHpNNSwxOUg2VjIwSDV6TTYsMTlIN1YyMEg2ek04LDE5SDlWMjBIOHpNMTAsMTlIMTFWMjBIMTB6TTEzLDE5SDE0VjIwSDEzek0xNSwxOUgxNlYyMEgxNXpNMTgsMTlIMTlWMjBIMTh6TTIsMjBIM1YyMUgyek00LDIwSDVWMjFINHpNNSwyMEg2VjIxSDV6TTYsMjBIN1YyMUg2ek04LDIwSDlWMjFIOHpNMTAsMjBIMTFWMjFIMTB6TTExLDIwSDEyVjIxSDExek0xNCwyMEgxNVYyMUgxNHpNMTcsMjBIMThWMjFIMTd6TTIsMjFIM1YyMkgyek04LDIxSDlWMjJIOHpNMTIsMjFIMTNWMjJIMTJ6TTEzLDIxSDE0VjIySDEzek0xNCwyMUgxNVYyMkgxNHpNMjAsMjFIMjFWMjJIMjB6TTIsMjJIM1YyM0gyek0zLDIySDRWMjNIM3pNNCwyMkg1VjIzSDR6TTUsMjJINlYyM0g1ek02LDIySDdWMjNINnpNNywyMkg4VjIzSDd6TTgsMjJIOVYyM0g4ek0xMCwyMkgxMVYyM0gxMHpNMTEsMjJIMTJWMjNIMTF6TTE0LDIySDE1VjIzSDE0ek0xNSwyMkgxNlYyM0gxNXpNMTYsMjJIMTdWMjNIMTZ6TTE3LDIySDE4VjIzSDE3ek0xOSwyMkgyMFYyM0gxOXpNMjEsMjJIMjJWMjNIMjF6IiBpZD0icXItcGF0aCIgZmlsbD0iIzAwMDAwMCIgZmlsbC1vcGFjaXR5PSIxIiBmaWxsLXJ1bGU9Im5vbnplcm8iIHN0cm9rZT0ibm9uZSIvPjwvc3ZnPg==" alt="휴대폰 카메라로 찍으면 바로 전화 연결">
+<div class="t2">휴대폰 카메라로 QR코드를 찍으면 바로 전화가 연결됩니다.<br>통화가 어려우시면 상담 신청을 남겨주세요.</div>
+<a class="go" href="#f">상담 신청 남기기 →</a>
+<button class="x" type="button">닫기</button>
+</div></div>
+<script>
+(function(){
+  var ua=navigator.userAgent||"";
+  var phone=/iPhone|iPod|Windows Phone/i.test(ua)||(/Android/i.test(ua)&&/Mobile/i.test(ua));
+  if(phone)return;
+  var m=document.getElementById("pcc");
+  function close(){m.classList.remove("on");}
+  m.addEventListener("click",function(e){if(e.target===m)close();});
+  m.querySelector(".x").addEventListener("click",close);
+  m.querySelector(".go").addEventListener("click",close);
+  var cp=m.querySelector(".cp"),num="1551-9416";
+  cp.addEventListener("click",function(){
+    function done(){cp.textContent="✔ 복사됨 · 휴대폰·카톡에 붙여넣기";cp.classList.add("ok");setTimeout(function(){cp.textContent="📋 번호 복사";cp.classList.remove("ok");},2500);}
+    function old(){var t=document.createElement("textarea");t.value=num;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();try{document.execCommand("copy");done();}catch(e){prompt("번호를 복사하세요",num);}document.body.removeChild(t);}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(num).then(done,old);}else old();
+  });
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
+  document.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="tel:"],.js-tel,.tel');
+    if(!a||m.contains(a))return;
+    e.preventDefault();e.stopImmediatePropagation();
+    m.classList.add("on");
+  },true);
+})();
+</script>
+</body></html>
