@@ -46,11 +46,11 @@ input[type=text],input[type=tel],input[type=date],select{width:100%;font:inherit
 <a class="btn ghost" href="/banner/">단지 정보 더 보기</a></div>
 </div><p class="note" style="margin-top:18px">분양 상담전화 1599-8954 · 시행 주식회사 브랜드뉴탄벌 · 시공 제일건설 주식회사 · 시행사·시공사의 공식 페이지가 아닙니다.</p></div>
 <script>
-const CFG={EP:"https://script.google.com/macros/s/AKfycbxWzAwM7iIVnSmjOpAm5roO4OpLE_RKDX-rBACcwdmNBoXsg8YnDLuXwXFx-otNaL97pQ/exec",SITE:"광주포에듀_현수막",SHOW:"1599-8954",DIAL:"1599-8954"};
+const CFG={EP:"https://script.google.com/macros/s/AKfycbxWzAwM7iIVnSmjOpAm5roO4OpLE_RKDX-rBACcwdmNBoXsg8YnDLuXwXFx-otNaL97pQ/exec",SITE:"광주포에듀_은희",SHOW:"1599-8954",DIAL:"1599-8954"};
 const q0=location.search;try{if(q0.length>1)sessionStorage.setItem("lp_params",q0)}catch(e){}
 function P(){let q=q0;try{q=sessionStorage.getItem("lp_params")||q}catch(e){}return new URLSearchParams(q)}
 function post(data){const p=P();const b=new URLSearchParams(Object.assign({site:CFG.SITE,
- n_keyword:p.get("n_keyword")||p.get("n_query")||"",n_media:p.get("n_media")||"현수막",n_ad_group:p.get("n_ad_group")||"",params:p.toString(),page:location.pathname,referrer:document.referrer||""},data));
+ n_keyword:p.get("n_keyword")||p.get("n_query")||p.get("utm_term")||"현수막QR",n_media:p.get("n_media")||"현수막",n_ad_group:p.get("n_ad_group")||"",params:p.toString(),page:location.pathname,referrer:document.referrer||""},data));
  if(!(navigator.sendBeacon&&navigator.sendBeacon(CFG.EP,b)))fetch(CFG.EP,{method:"POST",mode:"no-cors",keepalive:true,body:b});}
 document.querySelectorAll(".tel").forEach(a=>{a.href="tel:"+CFG.DIAL.replace(/\D/g,"");a.addEventListener("click",()=>post({src:"banner",event:"call_click",phone_shown:CFG.SHOW,phone_dial:CFG.DIAL,where:"[현수막] "+(a.dataset.w||"서브페이지")}))});
 
