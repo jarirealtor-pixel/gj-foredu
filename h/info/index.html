@@ -407,7 +407,7 @@ table.ov{width:100%;border-collapse:collapse;margin-top:16px;font-size:14.5px}
   <div class="tel">분양 상담전화 <a class="js-tel" data-w="분양정보 하단" href="tel:15519416">1551-9416</a></div>
   <div>시행 주식회사 브랜드뉴탄벌 · 시공 제일건설 주식회사</div>
   <p>본 페이지는 분양상담접수를 위한 광고 페이지이며, 시행사·시공사의 공식 홈페이지가 아닙니다. 세부조건은 본 페이지의 분양상담사와 상의하시기 바랍니다.</p>
-  <p id="privacy">개인정보 수집·이용 안내: 수집 주체 김은정(분양 상담, 1551-9416) / 수집 항목 이름·연락처 / 이용 목적 분양 상담 안내 / 보유 기간 상담 완료 후 6개월 / 처리 위탁 제이에이치테크(상담 접수 페이지 운영)</p>
+  <p id="privacy">개인정보 수집·이용 안내: 수집 주체 김은정(분양 상담, 1551-9416) / 수집 항목 이름·연락처 / 이용 목적 분양 상담 안내 / 보유 기간 상담 완료 후 6개월 / 처리 위탁 제이에이치테크(상담 접수 페이지 운영) / 광고 부정클릭 방지: 광고를 통해 접속한 경우 접속 IP·기기 정보를 수집하며 30일 후 삭제</p>
 </div></footer>
 
 <div class="bar"><div class="in">
@@ -505,6 +505,39 @@ document.querySelectorAll("form.lead").forEach(f=>{
     m.classList.add("on");
   },true);
 })();
+</script>
+<!--ADGUARD-->
+<div id="adg" role="alertdialog" aria-modal="true" style="position:fixed;inset:0;background:rgba(10,20,15,.6);display:none;align-items:center;justify-content:center;z-index:10000;padding:18px">
+<div style="background:#fff;border-radius:18px;max-width:380px;width:100%;padding:24px 22px 18px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);color:#1a2a22;font-family:inherit">
+<div style="font-size:34px;line-height:1">⚠️</div>
+<div style="font-size:18px;font-weight:900;margin:10px 0 8px">반복 광고 클릭이 확인되었습니다</div>
+<div style="font-size:14px;line-height:1.6;color:#45524b;margin-bottom:16px">이 기기에서 24시간 동안 광고를 <b id="adg-n">3</b>회 클릭한 기록이 확인되어 <b>접속 정보(IP)가 기록</b>되었습니다.<br>부정클릭은 네이버에 신고될 수 있습니다.<br><br>분양 상담이 필요하시면 상담 신청을 남겨주세요.</div>
+<a id="adg-go" href="#consult" style="display:block;background:#c8463b;color:#fff;font-weight:800;border-radius:12px;padding:13px;text-decoration:none;font-size:16px">상담 신청 남기기</a>
+<button id="adg-x" type="button" style="margin-top:8px;background:none;border:0;color:#6b7a72;font-size:14px;cursor:pointer;padding:6px">확인</button>
+</div></div>
+<script>
+(function(){try{
+  var p=new URLSearchParams(location.search);
+  var media=p.get("n_media")||"";
+  if(!media&&!p.get("n_ad")&&!p.get("n_keyword_id"))return;            // 네이버 광고 유입만
+  var nav=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0])||{};
+  if(nav.type&&nav.type!=="navigate")return;                              // 새로고침·뒤로가기는 제외
+  var ls=window.localStorage,did=ls.getItem("fd_did");
+  if(!did){did=Math.random().toString(36).slice(2)+Date.now().toString(36);ls.setItem("fd_did",did);}
+  var now=Date.now(),a=[];try{a=JSON.parse(ls.getItem("fd_hits")||"[]");}catch(e){}
+  a=a.filter(function(t){return now-t<864e5;});a.push(now);ls.setItem("fd_hits",JSON.stringify(a));
+  var local=a.length,m=document.getElementById("adg");
+  function warn(n){
+    if(n<3)return;var d=new Date().toDateString();if(ls.getItem("fd_warned")===d)return;ls.setItem("fd_warned",d);
+    document.getElementById("adg-n").textContent=n;m.style.display="flex";
+  }
+  function close(){m.style.display="none";}
+  document.getElementById("adg-x").onclick=close;document.getElementById("adg-go").onclick=close;
+  fetch("/api/hit",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,
+    body:JSON.stringify({site:"광주포에듀_은정",did:did,q:p.get("n_query")||"",media:media,grp:p.get("n_ad_group")||"",path:location.pathname,local:local})})
+  .then(function(r){return r.json();}).then(function(j){warn(Math.max(local,(j&&j.n)||0));})
+  .catch(function(){warn(local);});
+}catch(e){}})();
 </script>
 </body>
 </html>
